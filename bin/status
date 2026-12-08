@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# status
+
+export WORK="${HOME}/tacc-sync/work"
+
+export SYNCER_INBOX="${WORK}/inbox"
+export CHECKSUM_INBOX="${WORK}/checksum_queue"
+export HPSS_INBOX="${WORK}/hpss_queue"
+export HPSS_PROGRESS="${WORK}/hpss_progress"
+export VERIFY_INBOX="${WORK}/verify_queue"
+export VERIFY_PROGRESS="${WORK}/verify_progress"
+export XFER_INBOX="${WORK}/globus_queue"
+export REAPER_INBOX="${WORK}/reaper_queue"
+export FINISHED_INBOX="${WORK}/finished"
+
+export VERIFY_QUARANTINE_BOX="${WORK}/quarantine/verifier"
+
+export SYNC_COUNT=$(ls -1 ${SYNCER_INBOX} | wc -l)
+export CHECKSUM_COUNT=$(ls -1 ${CHECKSUM_INBOX} | wc -l)
+export HPSS_Q=$(ls -1 ${HPSS_INBOX} | wc -l)
+export HPSS_P=$(ls -1 ${HPSS_PROGRESS} | wc -l)
+export HPSS_COUNT=$((${HPSS_Q} + ${HPSS_P}))
+export VERIFY_Q=$(ls -1 ${VERIFY_INBOX} | wc -l)
+export VERIFY_P=$(ls -1 ${VERIFY_PROGRESS} | wc -l)
+export VERIFY_COUNT=$((${VERIFY_Q} + ${VERIFY_P}))
+export XFER_COUNT=$(ls -1 ${XFER_INBOX} | wc -l)
+export REAPER_COUNT=$(ls -1 ${REAPER_INBOX} | wc -l)
+export FINISHED_COUNT=$(ls -1 ${FINISHED_INBOX} | wc -l)
+
+export VERIFY_QUARANTINE=$(ls -1 ${VERIFY_QUARANTINE_BOX} | wc -l)
+
+echo "Syncer: ${SYNC_COUNT}"
+echo "Checksum: ${CHECKSUM_COUNT}"
+echo "HPSS: ${HPSS_COUNT} (${HPSS_Q} + ${HPSS_P})"
+echo "Verify: ${VERIFY_COUNT} (${VERIFY_Q} + ${VERIFY_P}) / ${VERIFY_QUARANTINE}"
+echo "Xfer: ${XFER_COUNT}"
+echo "Reaper: ${REAPER_COUNT}"
+echo "Finished: ${FINISHED_COUNT}"

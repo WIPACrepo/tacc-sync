@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # stop-finisher
 
-# export TACC_SYNC_WORK_ROOT=${TACC_SYNC_WORK_ROOT:="${HOME}/tacc-sync/work"}
-export TACC_SYNC_WORK_ROOT=${TACC_SYNC_WORK_ROOT:="/tmp/tacc/work"}
+export TACC_SYNC_WORK_ROOT=${TACC_SYNC_WORK_ROOT:="${HOME}/tacc-sync/work"}
+# export TACC_SYNC_WORK_ROOT=${TACC_SYNC_WORK_ROOT:="/tmp/tacc/work"}
 export PID_PATH=${PID_PATH:="${TACC_SYNC_WORK_ROOT}/semaphore/finisher.pid"}
 
 # if there is no pid file, there is nothing for us to do
